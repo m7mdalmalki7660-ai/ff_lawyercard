@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lawyer Card</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app" id="app" hidden>
+        <div class="backdrop" id="backdrop"></div>
+
+        <main class="stage" id="stage">
+            <div class="scaler" id="scaler">
+                <div class="tilt" id="tilt">
+                    <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="holderName" tabindex="0">
+                        <!-- ============================ FRONT ============================ -->
+                        <section class="face face--front">
+                            <div class="guilloche" aria-hidden="true"></div>
+                            <div class="watermark" aria-hidden="true">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="32" cy="10" r="3.2" />
+                                    <path d="M32 14v36" />
+                                    <path d="M15 21c4-4 30-4 34 0" />
+                                    <path d="M18 21.5v11" />
+                                    <path d="M46 21.5v11" />
+                                    <path d="M9 32.6h18" />
+                                    <path d="M9 32.6a9 9 0 0 0 18 0" />
+                                    <path d="M37 32.6h18" />
+                                    <path d="M37 32.6a9 9 0 0 0 18 0" />
+                                    <path d="M24 53h16" />
+                                    <path d="M32 50v3" />
+                                </svg>
+                            </div>
+
+                            <header class="front-head">
+                                <div class="crest" aria-hidden="true">
+                                    <svg viewBox="0 0 64 64">
+                                        <defs>
+                                            <linearGradient id="goldFront" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0%" stop-color="#fbf0c8" />
+                                                <stop offset="45%" stop-color="#d4b25f" />
+                                                <stop offset="100%" stop-color="#8a6826" />
+                                            </linearGradient>
+                                        </defs>
+                                        <g fill="none" stroke="url(#goldFront)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="32" cy="10" r="3.2" fill="url(#goldFront)" stroke="none" />
+                                            <path d="M32 14v36" />
+                                            <path d="M15 21c4-4 30-4 34 0" />
+                                            <path d="M18 21.5v11" />
+                                            <path d="M46 21.5v11" />
+                                            <path d="M9 32.6h18" />
+                                            <path d="M9 32.6a9 9 0 0 0 18 0" />
+                                            <path d="M37 32.6h18" />
+                                            <path d="M37 32.6a9 9 0 0 0 18 0" />
+                                            <path d="M24 53h16" />
+                                            <path d="M32 50v3" />
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <div class="head-copy">
+                                    <h1 class="firm-ar" data-value="firmAr"></h1>
+                                    <p class="firm-en" data-value="firmLatin"></p>
+                                    <p class="head-bar" data-value="barLatin"></p>
+                                </div>
+
+                                <div class="head-badge">
+                                    <span class="head-badge__ar" data-label="frontTitle"></span>
+                                    <span class="head-badge__en" data-label-en="frontTitle"></span>
+                                    <span class="head-badge__rule" aria-hidden="true"></span>
+                                    <span class="head-badge__motto" data-value="motto"></span>
+                                </div>
+                            </header>
+
+                            <div class="front-body">
+                                <figure class="portrait">
+                                    <div class="portrait__frame">
+                                        <img class="portrait__img" id="holderPhoto" alt="" hidden />
+                                        <span class="portrait__fallback" id="holderInitials" aria-hidden="true"></span>
+                                    </div>
+                                    <figcaption class="portrait__tag">
+                                        <span class="portrait__tag-label" data-label="rank"></span>
+                                        <b data-value="rankAr"></b>
+                                    </figcaption>
+                                    <div class="holo" aria-hidden="true">
+                                        <div class="holo__inner">
+                                            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <circle cx="32" cy="10" r="3.2" />
+                                                <path d="M32 14v36" />
+                                                <path d="M15 21c4-4 30-4 34 0" />
+                                                <path d="M18 21.5v11" />
+                                                <path d="M46 21.5v11" />
+                                                <path d="M9 32.6h18" />
+                                                <path d="M9 32.6a9 9 0 0 0 18 0" />
+                                                <path d="M37 32.6h18" />
+                                                <path d="M37 32.6a9 9 0 0 0 18 0" />
+                                                <path d="M24 53h16" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </figure>
+
+                                <div class="details">
+                                    <div class="identity">
+                                        <h2 class="holder-name" id="holderName" data-value="name"></h2>
+                                        <p class="holder-rank" data-value="rankEn"></p>
+                                    </div>
+
+                                    <dl class="meta">
+                                        <div class="meta__cell">
+                                            <dt data-label="license"></dt>
+                                            <dd class="mono" data-value="licenseNo"></dd>
+                                        </div>
+                                        <div class="meta__cell">
+                                            <dt data-label="issued"></dt>
+                                            <dd data-value="issuedAt"></dd>
+                                        </div>
+                                        <div class="meta__cell">
+                                            <dt data-label="expires"></dt>
+                                            <dd data-value="expiresAt"></dd>
+                                        </div>
+                                        <div class="meta__cell">
+                                            <dt data-label="security"></dt>
+                                            <dd class="mono" data-value="securityCode"></dd>
+                                        </div>
+                                    </dl>
+
+                                    <p class="affirmation" data-label="affirmation"></p>
+
+                                    <div class="sign-row">
+                                        <div class="signature">
+                                            <span class="signature__name" data-value="firmLatin"></span>
+                                            <span class="signature__rule"></span>
+                                            <span class="signature__label" data-label="signature"></span>
+                                        </div>
+                                        <div class="mini-code" aria-hidden="true">
+                                            <div class="barcode barcode--mini" data-barcode="mini"></div>
+                                            <span class="mini-code__value" data-value="serial"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <footer class="front-foot">
+                                <div class="microtext" id="microtext" aria-hidden="true"></div>
+                                <div class="foot-meta">
+                                    <span data-value="website"></span>
+                                    <span class="foot-sep">•</span>
+                                    <span><span data-label="serial"></span> <b class="mono" data-value="serial"></b></span>
+                                </div>
+                            </footer>
+
+                            <div class="stamp stamp--verified" aria-hidden="true">
+                                <b data-label="verified"></b>
+                                <span data-label-en="verified"></span>
+                            </div>
+
+                            <div class="stamp stamp--expired" aria-hidden="true">
+                                <b data-label="expired"></b>
+                                <span data-label-en="expired"></span>
+                            </div>
+
+                            <span class="corner corner--tl" aria-hidden="true"></span>
+                            <span class="corner corner--tr" aria-hidden="true"></span>
+                            <span class="corner corner--bl" aria-hidden="true"></span>
+                            <span class="corner corner--br" aria-hidden="true"></span>
+                        </section>
+
+                        <!-- ============================ BACK ============================ -->
+                        <section class="face face--back" aria-hidden="true">
+                            <div class="guilloche guilloche--back" aria-hidden="true"></div>
+
+                            <header class="back-head">
+                                <div class="crest crest--small" aria-hidden="true">
+                                    <svg viewBox="0 0 64 64">
+                                        <defs>
+                                            <linearGradient id="goldBack" x1="0" y1="0" x2="1" y2="1">
+                                                <stop offset="0%" stop-color="#fbf0c8" />
+                                                <stop offset="45%" stop-color="#d4b25f" />
+                                                <stop offset="100%" stop-color="#8a6826" />
+                                            </linearGradient>
+                                        </defs>
+                                        <g fill="none" stroke="url(#goldBack)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="32" cy="10" r="3.2" fill="url(#goldBack)" stroke="none" />
+                                            <path d="M32 14v36" />
+                                            <path d="M15 21c4-4 30-4 34 0" />
+                                            <path d="M18 21.5v11" />
+                                            <path d="M46 21.5v11" />
+                                            <path d="M9 32.6h18" />
+                                            <path d="M9 32.6a9 9 0 0 0 18 0" />
+                                            <path d="M37 32.6h18" />
+                                            <path d="M37 32.6a9 9 0 0 0 18 0" />
+                                            <path d="M24 53h16" />
+                                            <path d="M32 50v3" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="back-copy">
+                                    <h2 class="back-title" data-label="backTitle"></h2>
+                                    <p class="back-title__en" data-label-en="backTitle"></p>
+                                </div>
+                                <div class="back-firm">
+                                    <span class="back-firm__ar" data-value="firmAr"></span>
+                                    <span class="back-firm__en" data-value="barLatin"></span>
+                                </div>
+                            </header>
+
+                            <div class="back-body">
+                                <div class="back-details">
+                                    <div class="back-row">
+                                        <span data-label="name"></span>
+                                        <b data-value="name"></b>
+                                    </div>
+                                    <div class="back-row">
+                                        <span data-label="license"></span>
+                                        <b class="mono" data-value="licenseNo"></b>
+                                    </div>
+                                    <div class="back-row">
+                                        <span data-label="issued"></span>
+                                        <b data-value="issuedAt"></b>
+                                    </div>
+                                    <div class="back-row">
+                                        <span data-label="expires"></span>
+                                        <b data-value="expiresAt"></b>
+                                    </div>
+                                    <div class="back-row">
+                                        <span data-label="firm"></span>
+                                        <b data-value="firmAr"></b>
+                                    </div>
+                                </div>
+
+                                <div class="terms">
+                                    <h3>
+                                        <span data-label="termsTitle"></span>
+                                        <em data-label-en="termsTitle"></em>
+                                    </h3>
+                                    <p class="terms__ar" id="termsBody"></p>
+                                    <p class="terms__en" id="termsBodyEn"></p>
+                                </div>
+                            </div>
+
+                            <div class="barcode-wrap" aria-hidden="true">
+                                <div class="barcode barcode--full" data-barcode="full"></div>
+                                <span class="barcode-value" data-value="licenseNo"></span>
+                            </div>
+
+                            <footer class="back-foot">
+                                <span class="back-foot__label" data-label="contact"></span>
+                                <span class="mono" data-value="phone"></span>
+                                <span class="foot-sep">•</span>
+                                <span data-value="website"></span>
+                                <span class="foot-sep">•</span>
+                                <span class="back-foot__motto" data-value="motto"></span>
+                            </footer>
+
+                            <span class="corner corner--tl" aria-hidden="true"></span>
+                            <span class="corner corner--tr" aria-hidden="true"></span>
+                            <span class="corner corner--bl" aria-hidden="true"></span>
+                            <span class="corner corner--br" aria-hidden="true"></span>
+                        </section>
+
+                        <div class="glare" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud">
+                <button class="close-btn" id="closeBtn" type="button">
+                    <span aria-hidden="true">&#215;</span>
+                </button>
+                <p class="flip-hint" id="flipHint"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
